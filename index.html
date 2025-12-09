@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BT TACH - Unlock Content</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #334155;
+            margin-top: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 5px;
+        }
+        
+        .url-display {
+            background-color: #1e293b;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            margin: 15px 0;
+            font-size: 16px;
+            text-align: center;
+            word-break: break-all;
+            color: #60a5fa;
+        }
+        
+        .instructions {
+            background-color: #1e293b;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #3b82f6;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        .steps-container {
+            margin: 25px 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            background-color: #1e293b;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+        
+        .step.completed {
+            background-color: rgba(21, 128, 61, 0.1);
+            border-color: #16a34a;
+        }
+        
+        .step.completed .step-label {
+            color: #4ade80;
+        }
+        
+        .step.completed .step-icon {
+            color: #4ade80;
+        }
+        
+        .step-checkbox {
+            width: 22px;
+            height: 22px;
+            margin-right: 15px;
+            accent-color: #3b82f6;
+            cursor: pointer;
+        }
+        
+        .step-label {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .step-link {
+            color: #60a5fa;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: rgba(59, 130, 246, 0.1);
+            transition: all 0.2s;
+        }
+        
+        .step-link:hover {
+            background-color: rgba(59, 130, 246, 0.2);
+        }
+        
+        .step-link.completed {
+            background-color: rgba(21, 128, 61, 0.2);
+            color: #4ade80;
+            pointer-events: none;
+        }
+        
+        .progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #1e293b;
+            border-radius: 10px;
+        }
+        
+        .progress-text {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            flex: 1;
+            background-color: #334155;
+            border-radius: 4px;
+            margin: 0 15px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+        
+        .unlock-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 0 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .unlock-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .unlock-button:disabled {
+            background: #475569;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .unlocked-content {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            background-color: rgba(21, 128, 61, 0.1);
+            border-radius: 10px;
+            border: 1px solid #16a34a;
+            margin-top: 20px;
+        }
+        
+        .unlocked-content.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .unlocked-title {
+            color: #4ade80;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        .unlocked-link {
+            display: inline-block;
+            background-color: #1e293b;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 18px;
+            color: #60a5fa;
+            text-decoration: none;
+            margin: 15px 0;
+            border: 1px solid #475569;
+            transition: all 0.3s;
+        }
+        
+        .unlocked-link:hover {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-size: 14px;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            width: 100%;
+        }
+        
+        .footer a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .step-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b5cf6;
+        }
+        
+        .checkmark {
+            color: #4ade80;
+            margin-right: 10px;
+            display: none;
+        }
+        
+        .step.completed .checkmark {
+            display: inline-block;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .step-link {
+                margin-top: 10px;
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">BT TACH</div>
+            <div class="url-display">@bttach12</div>
+            <div class="instructions">
+                <i class="fas fa-info-circle"></i> Join Channels and Follow Instagram Complete Steps to Get Link  . Complete the actions and unlock the link.
+            </div>
+        </div>
+        
+        <div class="steps-container">
+            <h3><i class="fas fa-tasks"></i> Follow & Join</h3>
+            
+            <div class="step" id="step1">
+                <div class="step-icon"><i class="fab fa-instagram"></i></div>
+                <div class="checkmark"><i class="fas fa-check-circle"></i></div>
+                <label class="step-label">FOLLOW INSTAGRAM</label>
+                <a href="https://www.instagram.com/_hgjbc?igsh=MXg0azh3Ynp0M2Rwbg==" class="step-link" target="_blank" id="instagram-link">
+                    <i class="fas fa-external-link-alt"></i> Follow
+                </a>
+            </div>
+            
+            <div class="step" id="step2">
+                <div class="step-icon"><i class="fab fa-telegram"></i></div>
+                <div class="checkmark"><i class="fas fa-check-circle"></i></div>
+                <label class="step-label">JOIN TELEGRAM CHANNEL</label>
+                <a href="https://t.me/bttach12" class="step-link" target="_blank" id="telegram-link">
+                    <i class="fas fa-external-link-alt"></i> Join
+                </a>
+            </div>
+            
+            <div class="step" id="step3">
+                <div class="step-icon"><i class="fab fa-telegram"></i></div>
+                <div class="checkmark"><i class="fas fa-check-circle"></i></div>
+                <label class="step-label">JOIN TELEGRAM BACKUP</label>
+                <a href="https://t.me/btbackup" class="step-link" target="_blank" id="telegram2-link">
+                    <i class="fas fa-external-link-alt"></i> Join
+                </a>
+            </div>
+        </div>
+        
+        <div class="progress">
+            <div class="progress-text">Steps Completed</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text" id="progress-count">0/3</div>
+        </div>
+        
+        <button class="unlock-button" id="unlock-button" disabled>
+            <i class="fas fa-lock"></i> Get Your Link
+        </button>
+        
+        <div class="unlocked-content" id="unlocked-content">
+            <div class="unlocked-title">
+                <i class="fas fa-unlock"></i> Content Unlocked Successfully!
+            </div>
+            <p>Your link has been unlocked. Click below to join the group:</p>
+            <a href="@spinearnrefer_bot" class="unlocked-link" target="_blank" id="unlocked-link">
+                CLICK ON
+            </a>
+            <p style="margin-top: 15px; font-size: 14px;">
+                <i class="fas fa-lightbulb"></i> Want to create your own unlock page? Visit <a href="https://sub2unlock.me" target="_blank">sub2unlock.me</a>
+            </p>
+        </div>
+        
+        <div class="footer">
+            <p>BT TACH </p>
+            <p>@bttach12</p>
+            <p style="margin-top: 10px;">© 2025 BT TACH.me | Complete all actions to unlock content</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Select all steps and links
+            const step1 = document.getElementById('step1');
+            const step2 = document.getElementById('step2');
+            const step3 = document.getElementById('step3');
+            
+            const instagramLink = document.getElementById('instagram-link');
+            const telegramLink = document.getElementById('telegram-link');
+            const telegram2Link = document.getElementById('telegram2-link');
+            
+            const unlockButton = document.getElementById('unlock-button');
+            const progressFill = document.getElementById('progress-fill');
+            const progressCount = document.getElementById('progress-count');
+            const unlockedContent = document.getElementById('unlocked-content');
+            
+            // Track which steps are completed
+            let completedSteps = {
+                step1: false,
+                step2: false,
+                step3: false
+            };
+            
+            // Function to update progress
+            function updateProgress() {
+                // Count how many steps are completed
+                let count = 0;
+                if (completedSteps.step1) count++;
+                if (completedSteps.step2) count++;
+                if (completedSteps.step3) count++;
+                
+                // Update progress bar
+                const progressPercentage = (count / 3) * 100;
+                progressFill.style.width = `${progressPercentage}%`;
+                
+                // Update progress count
+                progressCount.textContent = `${count}/3`;
+                
+                // If all steps are completed, enable unlock button
+                if (count === 3) {
+                    unlockButton.disabled = false;
+                    unlockButton.innerHTML = '<i class="fas fa-unlock"></i> Get Your Link';
+                } else {
+                    unlockButton.disabled = true;
+                    unlockButton.innerHTML = '<i class="fas fa-lock"></i> Get Your Link';
+                }
+            }
+            
+            // Function to mark step as complete
+            function markStepComplete(stepId, linkElement) {
+                // Mark step as complete
+                const stepElement = document.getElementById(stepId);
+                stepElement.classList.add('completed');
+                completedSteps[stepId] = true;
+                
+                // Update the link as well
+                linkElement.classList.add('completed');
+                linkElement.innerHTML = '<i class="fas fa-check-circle"></i> Completed';
+                
+                // Update progress
+                updateProgress();
+            }
+            
+            // Instagram link click event
+            instagramLink.addEventListener('click', function(e) {
+                if (!completedSteps.step1) {
+                    // Open link in new tab
+                    window.open(this.href, '_blank');
+                    
+                    // Mark step as complete
+                    markStepComplete('step1', this);
+                    
+                    // Prevent default action (we already opened the window)
+                    e.preventDefault();
+                }
+            });
+            
+            // Telegram link click event
+            telegramLink.addEventListener('click', function(e) {
+                if (!completedSteps.step2) {
+                    // Open link in new tab
+                    window.open(this.href, '_blank');
+                    
+                    // Mark step as complete
+                    markStepComplete('step2', this);
+                    
+                    // Prevent default action
+                    e.preventDefault();
+                }
+            });
+            
+            // Telegram backup link click event
+            telegram2Link.addEventListener('click', function(e) {
+                if (!completedSteps.step3) {
+                    // Open link in new tab
+                    window.open(this.href, '_blank');
+                    
+                    // Mark step as complete
+                    markStepComplete('step3', this);
+                    
+                    // Prevent default action
+                    e.preventDefault();
+                }
+            });
+            
+            // Unlock button click event
+            unlockButton.addEventListener('click', function() {
+                if (!this.disabled) {
+                    // Show unlocked content
+                    unlockedContent.classList.add('show');
+                    this.style.display = 'none';
+                    
+                    // Scroll to unlocked content
+                    unlockedContent.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Show success message on button
+                    const originalHTML = this.innerHTML;
+                    const originalBackground = this.style.background;
+                    
+                    this.innerHTML = '<i class="fas fa-check-circle"></i> Unlocked!';
+                    this.style.background = 'linear-gradient(90deg, #16a34a, #22c55e)';
+                    
+                    // Return to original state after 2 seconds
+                    setTimeout(() => {
+                        this.innerHTML = originalHTML;
+                        this.style.background = originalBackground;
+                    }, 2000);
+                }
+            });
+            
+            // Initial progress update
+            updateProgress();
+            
+            // For demo/testing purposes (uncomment if needed)
+            /*
+            setTimeout(() => {
+                markStepComplete('step1', instagramLink);
+            }, 1000);
+            
+            setTimeout(() => {
+                markStepComplete('step2', telegramLink);
+            }, 2000);
+            
+            setTimeout(() => {
+                markStepComplete('step3', telegram2Link);
+            }, 3000);
+            */
+        });
+    </script>
+</body>
+</html>
